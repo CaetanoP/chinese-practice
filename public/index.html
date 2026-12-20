@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinese practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button class="brand" data-go="home" title="Home"><span class="seal">中</span><span>Chinese practice</span></button>
+  <div class="stats">
+    <div class="level" title="Level and XP to the next level">
+      <span id="lvl-num">1</span>
+      <div class="lvl-info">
+        <span id="lvl-name" class="lvl-name">新手 Beginner</span>
+        <div class="xpbar"><div id="xp-fill"></div></div>
+        <span id="xp-text" class="xp-text">0 / 100 XP</span>
+      </div>
+    </div>
+    <div class="pill fire" title="Days in a row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg><span id="streak">0</span></div>
+    <div class="pill star" title="Stars earned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span id="stars-total">0</span></div>
+    <span id="status" class="status" title="Local speech server">Checking…</span>
+    <button class="icon-btn gear" data-go="settings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+</header>
+
+<!-- HOME -->
+<main id="view-home" class="view">
+  <section class="home">
+    <div class="hello">
+      <h1>你好！Ready to practice?</h1>
+      <div class="goal card">
+        <div class="goal-top"><span>Today's goal</span><b id="goal-text">0 / 50 XP</b></div>
+        <div class="goal-bar"><div id="goal-fill"></div></div>
+      </div>
+    </div>
+    <div class="modes">
+      <button class="mode-card m-practice" data-go="practice">
+        <span class="mode-icon"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+        <b>Practice</b><span class="mode-sub">Say each phrase and get scored</span>
+        <span class="mode-prog"><span class="mini"><span id="hm-practice-bar"></span></span><span id="hm-practice">0/42 stars</span></span>
+      </button>
+      <button class="mode-card m-dialogue" data-go="dialogue">
+        <span class="mode-icon"><svg viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM19 9h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-3"/></svg></span>
+        <b>Dialogue</b><span class="mode-sub">Chat out loud with your teacher</span>
+        <span class="mode-prog"><span class="mini"><span id="hm-dialogue-bar"></span></span><span id="hm-dialogue">Not played yet</span></span>
+      </button>
+      <button class="mode-card m-roleplay" data-go="roleplay">
+        <span class="mode-icon emoji">🎭</span>
+        <b>Role-play</b><span class="mode-sub">Answer about yourself, new questions each round</span>
+        <span class="mode-prog"><span id="hm-roleplay">Not played yet</span></span>
+      </button>
+      <button class="mode-card m-puzzle" data-go="puzzle">
+        <span class="mode-icon"><svg viewBox="0 0 24 24"><path d="M4 7h3a2 2 0 1 1 4 0h3v3a2 2 0 1 1 0 4v3h-3a2 2 0 1 0-4 0H4v-3a2 2 0 1 0 0-4z"/></svg></span>
+        <b>Puzzle</b><span class="mode-sub">Build sentences and type in Chinese against the clock</span>
+        <span class="mode-prog"><span id="hm-puzzle">Best score: none yet</span></span>
+      </button>
+      <button class="mode-card m-dex" data-go="dex">
+        <span class="mode-icon emoji">📖</span>
+        <b>Collection</b><span class="mode-sub">Every character you've said, with your accuracy</span>
+        <span class="mode-prog"><span class="mini"><span id="hm-dex-bar"></span></span><span id="hm-dex">0 caught</span></span>
+      </button>
+      <button class="mode-card m-live" data-go="live">
+        <span class="mode-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"/></svg></span>
+        <b>Live captions</b><span class="mode-sub">See what's said, with English</span>
+        <span class="mode-prog"><span id="hm-live">Checking translator…</span></span>
+      </button>
+      <button class="mode-card m-settings" data-go="settings">
+        <span class="mode-icon emoji">⚙️</span>
+        <b>Settings</b><span class="mode-sub">Teacher's voice, speed and sounds for every exercise</span>
+        <span class="mode-prog"><span id="hm-settings">Voice: default</span></span>
+      </button>
+    </div>
+  </section>
+</main>
+
+<!-- PRACTICE -->
+<main id="view-practice" class="view mode hidden">
+  <section>
+    <div class="modebar"><button id="pr-back" class="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><h1 id="pr-title">Practice</h1>
+      <button id="all-phrases" class="btn ghost small-btn hidden" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Phrases</button>
+    </div>
+    <p id="pr-intro" class="pr-intro">Pick a topic to practice.</p>
+    <div id="pr-topics" class="modes topics"></div>
+    <div id="pr-play" class="hidden">
+    <div id="pr-notes" class="hidden"></div>
+    <div id="phrase-panel" class="card phrase-panel hidden"><div id="phrases"></div></div>
+    <div class="card hero">
+      <div class="hero-top">
+        <div class="pnav">
+          <button id="prev" class="nav-btn" aria-label="Previous phrase"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <span id="t-group" class="chip"></span>
+          <button id="next" class="nav-btn" aria-label="Next phrase"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <span id="t-stars" class="stars"></span>
+      </div>
+      <div id="t-zh" class="big-zh" title="Click a character to hear it"></div>
+      <div id="t-en" class="en"></div>
+
+      <div class="actions">
+        <button id="listen" class="btn big listen"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Listen</span></button>
+        <button id="rec" class="btn big rec"><span class="dot"></span><span class="lbl">Record</span></button>
+      </div>
+      <div id="meter" class="meter"><div></div></div>
+      <div class="options">
+        <label class="toggle"><button id="slow" class="switch" aria-pressed="false" aria-label="Slow speed"></button>Slow</label>
+        <label class="voice-pick">Voice <select id="voice" title="Voice"></select></label>
+        <span class="hint"><kbd>Space</kbd> hold to record</span>
+      </div>
+    </div>
+    <div id="result"></div>
+    <div class="legend">
+      Tone colors: <span class="t1">1st ā</span> <span class="t2">2nd á</span> <span class="t3">3rd ǎ</span> <span class="t4">4th à</span> <span class="t0">neutral a</span> · click any character to hear it
+    </div>
+    </div>
+  </section>
+</main>
+
+<!-- DIALOGUE -->
+<main id="view-dialogue" class="view mode hidden">
+  <section>
+    <div class="modebar"><button class="back" data-go="home" aria-label="Back to home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><h1>Dialogue</h1></div>
+    <div id="dlg-box" class="card chatbox">
+      <div class="chat-head">
+        <span class="ch-ava">👩‍🏫<i class="online"></i></span>
+        <div class="ch-who"><b>王老师 Teacher Wang</b><span id="ch-status">Online · speaks Mandarin</span></div>
+        <div class="c-dots dots" aria-label="Progress"></div>
+        <button class="c-reset icon-btn hidden" title="Start the dialogue over" aria-label="Reset"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button>
+      </div>
+      <div class="c-chat chat"></div>
+      <div class="c-empty dlg-empty">
+        <div class="big-ava">👩‍🏫</div>
+        <b>Have a conversation in Chinese</b>
+        <p><span class="c-total">0</span> questions. Listen, then answer out loud with the exact sentence (every syllable and tone). Hover a message to see its pinyin and English.</p>
+      </div>
+      <div class="composer">
+        <button class="c-start btn primary big-start">Start conversation</button>
+        <button class="c-hint btn ghost hidden" title="Show and hear the answer"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Hint</button>
+        <button class="c-rec btn rec hidden"><span class="dot"></span><span class="lbl">Answer</span></button>
+        <button class="c-repeat btn ghost hidden" title="Hear the question again"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8"/></svg>Repeat</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ROLE-PLAY -->
+<main id="view-roleplay" class="view mode hidden">
+  <section>
+    <div class="modebar"><button class="back" data-go="home" aria-label="Back to home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><h1>Role-play</h1>
+    </div>
+    <div id="rp-card" class="card rp-card"></div>
+    <div id="rp-box" class="card chatbox">
+      <div class="chat-head">
+        <span class="ch-ava">👩‍🏫<i class="online"></i></span>
+        <div class="ch-who"><b>王老师 Teacher Wang</b><span id="ch-status">Online · speaks Mandarin</span></div>
+        <div class="c-dots dots" aria-label="Progress"></div>
+        <button class="c-reset icon-btn hidden" title="Start over" aria-label="Reset"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button>
+      </div>
+      <div class="c-chat chat"></div>
+      <div class="c-empty dlg-empty">
+        <div class="big-ava">👩‍🏫</div>
+        <b>Talk about yourself</b>
+        <p>The teacher asks <span class="c-total">0</span> questions, different every round, and sometimes guesses wrong. Answer about yourself, with the exact sentence (every syllable and tone). Hover a message to see its pinyin and English.</p>
+      </div>
+      <div class="composer">
+        <button class="c-start btn primary big-start">Start role-play</button>
+        <button class="c-hint btn ghost hidden" title="Show and hear the answer"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Hint</button>
+        <button class="c-rec btn rec hidden"><span class="dot"></span><span class="lbl">Answer</span></button>
+        <button class="c-repeat btn ghost hidden" title="Hear the question again"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8"/></svg>Repeat</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- PUZZLE -->
+<main id="view-puzzle" class="view mode hidden">
+  <section>
+    <div class="modebar"><button id="pz-back" class="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><h1 id="pz-title">Puzzle</h1>
+      <label class="toggle small-toggle"><button id="pz-pinyin" class="switch" aria-pressed="false" aria-label="Show pinyin on tiles"></button>Pinyin</label>
+    </div>
+
+    <div id="pz-menu" class="pz-menu">
+      <button class="mode-card m-puzzle" data-pz="builder">
+        <span class="mode-icon zh-icon">拼</span>
+        <b>Sentence builder</b><span class="mode-sub">Tap the characters into the right order</span>
+        <span class="mode-prog"><span id="pm-builder">Best: none yet</span></span>
+      </button>
+      <button class="mode-card m-dialogue" data-pz="spell">
+        <span class="mode-icon zh-icon">声</span>
+        <b>Pinyin speller</b><span class="mode-sub">See the characters, type the pinyin with tone numbers</span>
+        <span class="mode-prog"><span id="pm-spell">Best: none yet</span></span>
+      </button>
+      <button class="mode-card m-live" data-pz="ime">
+        <span class="mode-icon zh-icon">键</span>
+        <b>Chinese keyboard</b><span class="mode-sub">Read the English, type it in Chinese like a real pinyin keyboard</span>
+        <span class="mode-prog"><span id="pm-ime">Best: none yet</span></span>
+      </button>
+    </div>
+
+    <div id="pz-start" class="card puzzle pz-screen hidden">
+      <div class="pz-big-icon">拼</div>
+      <h2>Sentence builder</h2>
+      <div id="pz-style" class="seg style-pick" role="group" aria-label="Play style">
+        <button data-style="time">⏱ Against the clock</button><button data-style="relaxed">🍵 No clock</button>
+      </div>
+      <ul id="pz-rules" class="rules"></ul>
+      <div id="pz-best" class="pz-best"></div>
+      <button id="pz-go" class="btn big rec">Start round</button>
+    </div>
+
+    <div id="pz-game" class="card puzzle hidden">
+      <div class="hud">
+        <span id="pz-hearts" class="hearts" title="Hearts"></span>
+        <span id="pz-round" class="hud-round"></span>
+        <span class="hud-right"><span id="pz-combo" class="combo"></span><b id="pz-score" class="score">0</b></span>
+      </div>
+      <div class="timer"><div id="pz-timer"></div></div>
+      <div id="pz-en" class="pz-en"></div>
+      <div id="pz-answer" class="pz-answer"></div>
+      <div id="pz-bank" class="pz-bank"></div>
+      <div id="pz-msg" class="pz-msg"></div>
+      <div class="controls center">
+        <button id="pz-clear" class="btn ghost">Clear</button>
+        <button id="pz-check" class="btn primary">Check</button>
+        <button id="pz-next" class="btn ghost">Skip</button>
+      </div>
+    </div>
+
+    <div id="pz-end" class="card puzzle pz-screen hidden">
+      <div id="pz-end-title" class="pz-end-title"></div>
+      <div class="pz-final"><span>Score</span><b id="pz-final">0</b></div>
+      <div id="pz-end-stats" class="pz-end-stats"></div>
+      <div class="controls center">
+        <button class="btn ghost" data-pz-menu>Puzzles</button>
+        <button id="pz-again" class="btn big rec">Play again</button>
+      </div>
+    </div>
+    <div id="ty-start" class="card puzzle pz-screen hidden">
+      <div id="ty-icon" class="pz-big-icon">声</div>
+      <h2 id="ty-name"></h2>
+      <div id="ty-style" class="seg style-pick" role="group" aria-label="Play style">
+        <button data-style="time">⏱ Time attack</button><button data-style="lives">♥ 3 hearts</button><button data-style="zen">🍵 Zen</button>
+      </div>
+      <ul id="ty-rules" class="rules"></ul>
+      <div id="ty-example" class="ty-example"></div>
+      <div id="ty-best" class="pz-best"></div>
+      <button id="ty-go" class="btn big rec">Start <kbd>Enter</kbd></button>
+    </div>
+
+    <div id="ty-game" class="card puzzle typing hidden">
+      <div class="hud">
+        <span id="ty-time" class="ty-time">60</span>
+        <span id="ty-count" class="hud-round"></span>
+        <span class="hud-right"><span id="ty-combo" class="combo"></span><b id="ty-score" class="score">0</b></span>
+      </div>
+      <div class="timer"><div id="ty-timer"></div></div>
+      <div id="ty-en" class="pz-en"></div>
+      <div id="ty-target" class="ty-target"></div>
+      <div class="ty-box">
+        <input id="ty-input" class="ty-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type here">
+        <div id="ty-cands" class="ty-cands"></div>
+      </div>
+      <div id="ty-msg" class="pz-msg"></div>
+      <div class="controls center">
+        <button id="ty-skip" class="btn ghost">Skip</button>
+        <button id="ty-stop" class="btn ghost">End round</button>
+      </div>
+      <p id="ty-keys" class="hint center"></p>
+    </div>
+
+    <div id="ty-end" class="card puzzle pz-screen hidden">
+      <div id="ty-end-title" class="pz-end-title"></div>
+      <div class="pz-final"><span>Score</span><b id="ty-final">0</b></div>
+      <div id="ty-end-stats" class="pz-end-stats"></div>
+      <div id="ty-review" class="ty-review"></div>
+      <div class="controls center">
+        <button class="btn ghost" data-pz-menu>Puzzles</button>
+        <button id="ty-again" class="btn big rec">Play again</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- LIVE -->
+<main id="view-live" class="view mode hidden">
+  <section>
+    <div class="modebar"><button class="back" data-go="home" aria-label="Back to home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><h1>Live captions</h1></div>
+    <div class="card">
+      <div class="dlg-head">
+        <div>
+          <p class="hint">Transcribes the mic every few seconds in characters and pinyin. Phrases from your list light up. Use headphones during a call. <span id="tr-status"></span></p>
+        </div>
+        <button id="live" class="btn">Start</button>
+      </div>
+      <div id="captions"></div>
+    </div>
+  </section>
+</main>
+
+<!-- SETTINGS -->
+<main id="view-settings" class="view mode hidden">
+  <section>
+    <div class="modebar"><button class="back" data-go="home" aria-label="Back to home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><h1>Settings</h1></div>
+    <p class="pr-intro">These apply to every exercise: Practice, Dialogue, Role-play, Puzzles and the Collection. Saved in this browser.</p>
+
+    <div class="card set-card">
+      <div class="set-head"><div><h2>Teacher's voice</h2><p class="hint">The voice that reads every phrase, question and answer. Click ▶ to hear one.</p></div></div>
+      <div id="set-voices" class="set-voices"></div>
+      <p id="set-voice-note" class="hint set-note"></p>
+    </div>
+
+    <div class="card set-card">
+      <div class="set-row">
+        <div><h2>Speaking speed</h2><p class="hint">Slow reads everything more slowly. Practice also has a quick Slow switch.</p></div>
+        <div id="set-speed" class="seg"><button data-speed="normal">Normal</button><button data-speed="slow">Slow</button></div>
+      </div>
+      <div class="set-row">
+        <div><h2>Sound effects</h2><p class="hint">The chimes for right answers, mistakes and level ups.</p></div>
+        <button id="set-sfx" class="switch" aria-pressed="true" aria-label="Sound effects"></button>
+      </div>
+      <div class="set-row">
+        <div><h2>Try it</h2><p class="hint">Hear a sentence with your current settings.</p></div>
+        <button id="set-test" class="btn ghost"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8"/></svg>你好，我是你的中文老师。</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- COLLECTION -->
+<main id="view-dex" class="view mode hidden">
+  <section>
+    <div class="modebar"><button class="back" data-go="home" aria-label="Back to home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><h1>Collection</h1></div>
+    <p class="pr-intro">Say a character right once to catch it. Keep saying it right to reach Silver and Gold. Click a card for its stats in each sentence.</p>
+    <div id="dex-summary" class="card dex-summary"></div>
+    <div class="anki-bar"><span class="anki-logo">A</span><span id="anki-status">Anki</span><button id="anki-sync" class="btn ghost small-btn" title="Read your studied words from Anki"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>Sync</button></div>
+    <div class="dex-tools">
+      <div class="seg"><button class="on" data-filter="all">All</button><button data-filter="caught">Caught</button><button data-filter="missing">Not yet</button><button data-filter="anki">From Anki</button><button data-filter="work">Needs work</button></div>
+      <label class="voice-pick">Sort <select id="dex-sort"><option value="num">Number</option><option value="worst">Worst first</option><option value="most">Most said</option></select></label>
+    </div>
+    <div id="dex-grid" class="dex-grid"></div>
+  </section>
+  <div id="dex-detail" class="dex-detail hidden"></div>
+</main>
+
+<div id="toast" class="toast"></div>
+<div id="fx" aria-hidden="true"></div>
+
+<script src="vendor/pinyin-pro.js"></script>
+<script src="me.js"></script><!-- optional, git-ignored: your name -->
+<script src="phrases.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

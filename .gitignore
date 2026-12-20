@@ -1,0 +1,7 @@
+models/
+*.bin
+.DS_Store
+.venv/
+tts-cache/
+*.part
+public/me.js
